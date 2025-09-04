@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 p-4">
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-blue-600 mb-2">Task Tracker</h1>
+        <p class="text-gray-600">Organize your tasks with priorities and track progress</p>
+    </header>
+
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-6">
+        <!-- Add Task Form -->
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold mb-4">Add New Task</h2>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="text" id="taskInput" placeholder="Enter task description" class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" onkeypress="handleKeyPress(event)">
+                <select id="prioritySelect" class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="1">Low Priority</option>
+                    <option value="2" selected>Medium Priority</option>
+                    <option value="3">High Priority</option>
+                </select>
+                <button onclick="addTask()" class="bg-blue-500 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">Add Task</button>
+            </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="mb-6">
+            <h3 class="text-lg font-semibold mb-2">Progress</h3>
+            <div class="bg-gray-200 rounded-full h-4">
+                <div id="progressBar" class="progress-bar bg-green-500 h-4 rounded-full"></div>
+            </div>
+            <p class="text-sm text-gray-600 mt-1">Completed: <span id="completedCount">0</span> / <span id="totalCount">0</span></p>
+        </div>
+
+        <!-- Task List -->
+        <div>
+            <h2 class="text-xl font-semibold mb-4">Your Tasks</h2>
+            <ul id="taskList" class="space-y-3">
+                <!-- Tasks will be added here dynamically -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+</content>
+</create_file>
